@@ -1,0 +1,35 @@
+# Iptables Monitor eBPF Configuration
+name: "iptables-monitor"
+description: "Monitor iptables rule changes"
+
+# Logging configuration
+logging:
+  file: "iptables_events.log"
+  console: true
+  level: "info"
+
+# eBPF program configuration
+ebpf:
+  programs:
+    - name: "monitor_iptables_execve"
+      type: "tracepoint"
+      attach_point: "syscalls/sys_enter_execve"
+    - name: "monitor_nf_newrule"
+      type: "kprobe"
+      attach_point: "nf_tables_newrule"
+    - name: "monitor_nf_delrule"
+      type: "kprobe"
+      attach_point: "nf_tables_delrule"
+  map_name: "iptables_events"
+
+# Monitoring configuration
+monitoring:
+  track_operations:
+    - "add"
+    - "delete"
+    - "replace"
+  track_tables:
+    - "filter"
+    - "nat"
+    - "mangle"
+    - "raw" 

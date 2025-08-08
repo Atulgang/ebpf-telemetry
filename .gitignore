@@ -1,0 +1,29 @@
+# Build artifacts
+.output/
+*.o
+*.a
+*.skel.h
+
+# Go build artifacts
+go.sum
+
+# Executables
+cmd/hello/hello
+cmd/iptables-monitor/iptables-monitor
+
+# Log files
+*.log
+examples/*.log
+
+# Temporary BPF files in cmd directories
+cmd/*/*.bpf.o
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db 

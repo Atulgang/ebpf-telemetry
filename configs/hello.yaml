@@ -1,0 +1,22 @@
+# Hello World eBPF Configuration
+name: "hello-world"
+description: "Simple eBPF hello world program"
+
+# Logging configuration
+logging:
+  file: "hello_events.log"
+  console: true
+  level: "info"
+
+# eBPF program configuration
+ebpf:
+  program_name: "hello_world"
+  map_name: "events"
+  tracepoint:
+    group: "syscalls"
+    name: "sys_enter_write"
+
+# Filtering configuration
+filters:
+  processes:
+    - "python*"  # Only log Python processes 
